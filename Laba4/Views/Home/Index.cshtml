@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Аптека — система учёта лекарственных препаратов</h1>
+    <p class="lead">Управление ассортиментом, складом и продажами аптеки.</p>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">💊 Лекарства</h5>
+                <p class="card-text">Полный каталог препаратов с ценами, дозировками и сроками годности.</p>
+                <a asp-controller="Medicines" asp-action="Index" class="btn btn-primary">Открыть</a>
+                <a asp-controller="Medicines" asp-action="Expiring" class="btn btn-warning ms-1">Истекающие</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">📂 Категории</h5>
+                <p class="card-text">Классификация лекарственных препаратов по группам.</p>
+                <a asp-controller="Categories" asp-action="Index" class="btn btn-primary">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">🏭 Производители</h5>
+                <p class="card-text">Информация о производителях препаратов.</p>
+                <a asp-controller="Manufacturers" asp-action="Index" class="btn btn-primary">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">📦 Склад</h5>
+                <p class="card-text">Остатки лекарственных препаратов на складе.</p>
+                <a asp-controller="Stock" asp-action="Index" class="btn btn-primary">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">🧾 Продажи</h5>
+                <p class="card-text">Журнал продаж и отчёт по выручке за выбранный день.</p>
+                <a asp-controller="Sales" asp-action="Index" class="btn btn-primary">Журнал</a>
+                <a asp-controller="Sales" asp-action="Revenue" class="btn btn-success ms-1">Выручка</a>
+            </div>
+        </div>
+    </div>
+</div>

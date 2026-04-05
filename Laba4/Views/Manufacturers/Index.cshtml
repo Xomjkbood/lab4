@@ -1,0 +1,27 @@
+@model IEnumerable<Laba4.Models.Manufacturer>
+@{
+    ViewData["Title"] = "Производители";
+}
+
+<h2>Производители лекарственных препаратов</h2>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Country)</th>
+            <th>@Html.DisplayNameFor(model => model.Address)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Country)</td>
+                <td>@Html.DisplayFor(modelItem => item.Address)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p class="text-muted">Всего записей: @Model.Count()</p>

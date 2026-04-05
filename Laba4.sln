@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# 
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Laba4", "Laba4\Laba4.csproj", "{CC254771-4EFF-440D-948B-C3F0C229D999}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Laba4.Tests", "Laba4.Tests\Laba4.Tests.csproj", "{820EF580-A45F-4BC4-BADA-80DA9B14D1C8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CC254771-4EFF-440D-948B-C3F0C229D999}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC254771-4EFF-440D-948B-C3F0C229D999}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC254771-4EFF-440D-948B-C3F0C229D999}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC254771-4EFF-440D-948B-C3F0C229D999}.Release|Any CPU.Build.0 = Release|Any CPU
+		{820EF580-A45F-4BC4-BADA-80DA9B14D1C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{820EF580-A45F-4BC4-BADA-80DA9B14D1C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{820EF580-A45F-4BC4-BADA-80DA9B14D1C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{820EF580-A45F-4BC4-BADA-80DA9B14D1C8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

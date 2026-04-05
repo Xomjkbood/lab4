@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^~/\\.dotnet/dotnet --version 2>/dev/null \\|\\| /Users/evgen/\\.dotnet/dotnet --version$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

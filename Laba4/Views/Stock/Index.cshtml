@@ -1,0 +1,27 @@
+@model IEnumerable<Laba4.Models.Stock>
+@{
+    ViewData["Title"] = "Склад";
+}
+
+<h2>Остатки на складе</h2>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Препарат</th>
+            <th>Количество (шт.)</th>
+            <th>Дата поступления</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Medicine?.Name</td>
+                <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                <td>@item.ReceiptDate.ToString("dd.MM.yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p class="text-muted">Всего записей: @Model.Count()</p>

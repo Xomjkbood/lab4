@@ -1,0 +1,36 @@
+@model IEnumerable<Laba4.Models.Sale>
+@{
+    ViewData["Title"] = "Продажи";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Журнал продаж</h2>
+    <a asp-action="Revenue" class="btn btn-success">📊 Отчёт по выручке</a>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Дата</th>
+            <th>Чек</th>
+            <th>Препарат</th>
+            <th>Количество</th>
+            <th>Сумма (руб.)</th>
+            <th>Фармацевт</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Date.ToString("dd.MM.yyyy")</td>
+                <td>@Html.DisplayFor(modelItem => item.Receipt)</td>
+                <td>@item.Medicine?.Name</td>
+                <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                <td>@item.Amount.ToString("F2")</td>
+                <td>@Html.DisplayFor(modelItem => item.Pharmacist)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p class="text-muted">Всего продаж: @Model.Count()</p>

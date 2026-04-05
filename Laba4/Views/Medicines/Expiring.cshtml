@@ -1,0 +1,67 @@
+@model IEnumerable<Laba4.Models.Medicine>
+@{
+    ViewData["Title"] = "Истекающий срок годности";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Лекарства с истекающим сроком годности</h2>
+    <a asp-action="Index" class="btn btn-secondary">← Все лекарства</a>
+</div>
+
+<div class="alert alert-warning">
+    Показаны препараты, срок годности которых истекает в течение <strong>30 дней</strong> или уже истёк.
+    <span class="badge bg-danger ms-2">Красные строки</span> — срок уже истёк.
+    <span class="badge bg-warning text-dark ms-1">Жёлтые строки</span> — истекает в течение 30 дней.
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-success">Препаратов с истекающим сроком годности не найдено.</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Наименование</th>
+                <th>Категория</th>
+                <th>Производитель</th>
+                <th>Дозировка</th>
+                <th>Цена (руб.)</th>
+                <th>Срок годности</th>
+                <th>Рецепт</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var expired = item.ExpiryDate < DateTime.Today;
+                <tr class="@(expired ? "table-danger" : "table-warning")">
+                    <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                    <td>@item.Category?.Name</td>
+                    <td>@item.Manufacturer?.Name</td>
+                    <td>@Html.DisplayFor(modelItem => item.Dosage)</td>
+                    <td>@item.Price.ToString("F2")</td>
+                    <td>
+                        <strong>@item.ExpiryDate.ToString("dd.MM.yyyy")</strong>
+                        @if (expired)
+                        {
+                            <span class="badge bg-danger ms-1">Истёк</span>
+                        }
+                        else
+                        {
+                            var days = (item.ExpiryDate.Date - DateTime.Today).Days;
+                            <span class="badge bg-warning text-dark ms-1">Через @days дн.</span>
+                        }
+                    </td>
+                    <td>@(item.RequiresPrescription ? "Да" : "Нет")</td>
+                    <td>
+                        <a asp-action="Analogs" asp-route-id="@item.MedicineID" class="btn btn-sm btn-outline-primary">Аналоги</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p class="text-muted">Найдено препаратов: @Model.Count()</p>
+}

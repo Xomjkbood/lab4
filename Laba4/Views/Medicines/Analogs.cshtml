@@ -1,0 +1,50 @@
+@model IEnumerable<Laba4.Models.Medicine>
+@{
+    ViewData["Title"] = "Аналоги препарата";
+    var source = ViewBag.SourceMedicine as Laba4.Models.Medicine;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Аналоги препарата «@source?.Name»</h2>
+    <a asp-action="Index" class="btn btn-secondary">← Все лекарства</a>
+</div>
+
+<div class="alert alert-info">
+    Категория: <strong>@source?.Category?.Name</strong> — препараты с той же категорией.
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">Аналоги в категории «@source?.Category?.Name» не найдены.</div>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Наименование</th>
+                <th>Категория</th>
+                <th>Производитель</th>
+                <th>Дозировка</th>
+                <th>Цена (руб.)</th>
+                <th>Срок годности</th>
+                <th>Рецепт</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                    <td>@item.Category?.Name</td>
+                    <td>@item.Manufacturer?.Name</td>
+                    <td>@Html.DisplayFor(modelItem => item.Dosage)</td>
+                    <td>@item.Price.ToString("F2")</td>
+                    <td>@item.ExpiryDate.ToString("dd.MM.yyyy")</td>
+                    <td>@(item.RequiresPrescription ? "Да" : "Нет")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p class="text-muted">Найдено аналогов: @Model.Count()</p>
+}

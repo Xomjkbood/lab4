@@ -1,0 +1,58 @@
+name: Build & Test
+
+on:
+  push:
+    branches: ['**']
+
+jobs:
+  build-linux:
+    name: Build (linux-x64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore Laba4/Laba4.csproj
+
+      - name: Publish linux-x64
+        run: dotnet publish Laba4/Laba4.csproj -r linux-x64 --self-contained false -c Release -o out/linux
+
+  build-windows:
+    name: Build (win-x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore Laba4/Laba4.csproj
+
+      - name: Publish win-x64
+        run: dotnet publish Laba4/Laba4.csproj -r win-x64 --self-contained false -c Release -o out/windows
+
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore Laba4.Tests/Laba4.Tests.csproj
+
+      - name: Run tests
+        run: dotnet test Laba4.Tests/Laba4.Tests.csproj -c Release --logger "console;verbosity=normal"
